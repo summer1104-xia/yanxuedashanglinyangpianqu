@@ -1,0 +1,1219 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>五村联动乡村研学项目规划</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Three.js -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <!-- GSAP 动画库 -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.11.4/gsap.min.js"></script>
+    <!-- ScrollReveal -->
+    <script src="https://unpkg.com/scrollreveal@4.0.9/dist/scrollreveal.min.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700&display=swap');
+        
+        :root {
+            --primary-color: #1E5631;
+            --secondary-color: #4CAF50;
+            --accent-color: #FF9800;
+            --light-bg: #F5F5DC;
+            --dark-text: #333333;
+        }
+        
+        body {
+            font-family: 'Noto Sans SC', sans-serif;
+            color: var(--dark-text);
+            background-color: #f8f9fa;
+            overflow-x: hidden;
+        }
+        
+        .hero-section {
+            background: linear-gradient(135deg, rgba(30, 86, 49, 0.8), rgba(76, 175, 80, 0.7)), url('https://p3-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/rc/pc/super_tool/4ed895c41d84489ca31370fc8b82abb2~tplv-a9rns2rl98-image.image?rcl=20251202195456934A203B412E671D4195&rk3s=8e244e95&rrcfp=f06b921b&x-expires=1767268520&x-signature=OhxbwoE88kIhzAEIAMkFYOh8xFQ%3D') center/cover no-repeat;
+            height: 100vh;
+            position: relative;
+        }
+        
+        .timeline-container {
+            position: relative;
+        }
+        
+        .timeline-container::after {
+            content: '';
+            position: absolute;
+            width: 6px;
+            background-color: var(--secondary-color);
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            margin-left: -3px;
+            opacity: 0.7;
+        }
+        
+        .timeline-item {
+            position: relative;
+            width: 50%;
+            padding: 10px 40px;
+        }
+        
+        .timeline-item::after {
+            content: '';
+            position: absolute;
+            width: 25px;
+            height: 25px;
+            background-color: white;
+            border: 4px solid var(--accent-color);
+            border-radius: 50%;
+            top: 15px;
+            z-index: 1;
+        }
+        
+        .timeline-left {
+            left: 0;
+        }
+        
+        .timeline-right {
+            left: 50%;
+        }
+        
+        .timeline-left::after {
+            right: -17px;
+        }
+        
+        .timeline-right::after {
+            left: -17px;
+        }
+        
+        .timeline-content {
+            padding: 20px 30px;
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            position: relative;
+        }
+        
+        .timeline-content::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 0;
+            top: 20px;
+            z-index: 1;
+        }
+        
+        .timeline-left .timeline-content::after {
+            right: -10px;
+            border-width: 10px 0 10px 10px;
+            border-style: solid;
+            border-color: transparent transparent transparent white;
+        }
+        
+        .timeline-right .timeline-content::after {
+            left: -10px;
+            border-width: 10px 10px 10px 0;
+            border-style: solid;
+            border-color: transparent white transparent transparent;
+        }
+        
+        .card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+        }
+        
+        .icon-box {
+            width: 60px;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            background-color: rgba(76, 175, 80, 0.1);
+            color: var(--primary-color);
+            margin-bottom: 20px;
+            transition: all 0.3s ease;
+        }
+        
+        .card:hover .icon-box {
+            background-color: var(--primary-color);
+            color: white;
+            transform: rotateY(180deg);
+        }
+        
+        .year-label {
+            position: absolute;
+            top: 10px;
+            font-weight: bold;
+            font-size: 1.2rem;
+            color: var(--primary-color);
+        }
+        
+        .timeline-left .year-label {
+            right: -50px;
+        }
+        
+        .timeline-right .year-label {
+            left: -50px;
+        }
+        
+        #scene-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            opacity: 0.2;
+        }
+        
+        .scroll-down {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            animation: bounce 2s infinite;
+            cursor: pointer;
+        }
+        
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% {
+                transform: translateY(0) translateX(-50%);
+            }
+            40% {
+                transform: translateY(-20px) translateX(-50%);
+            }
+            60% {
+                transform: translateY(-10px) translateX(-50%);
+            }
+        }
+        
+        .tab-content {
+            display: none;
+        }
+        
+        .tab-content.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .progress-bar {
+            height: 8px;
+            background-color: #e9ecef;
+            border-radius: 4px;
+            overflow: hidden;
+            margin: 10px 0 20px;
+        }
+        
+        .progress {
+            height: 100%;
+            background-color: var(--secondary-color);
+            border-radius: 4px;
+            transition: width 1.5s ease;
+        }
+        
+        .feature-icon {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            color: var(--primary-color);
+        }
+        
+        @media screen and (max-width: 768px) {
+            .timeline-container::after {
+                left: 31px;
+            }
+            
+            .timeline-item {
+                width: 100%;
+                padding-left: 70px;
+                padding-right: 25px;
+            }
+            
+            .timeline-item::after {
+                left: 15px;
+            }
+            
+            .timeline-left, .timeline-right {
+                left: 0;
+            }
+            
+            .timeline-content::after {
+                left: -10px !important;
+                border-width: 10px 10px 10px 0 !important;
+                border-color: transparent white transparent transparent !important;
+            }
+            
+            .year-label {
+                left: -50px !important;
+            }
+        }
+        
+        .achievement-card {
+            background: linear-gradient(135deg, #f5f7fa 0%, #e4e7eb 100%);
+            border-left: 4px solid var(--primary-color);
+        }
+        
+        .achievement-card:hover {
+            border-left-width: 8px;
+        }
+        
+        .stats-counter {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: var(--primary-color);
+            margin-bottom: 5px;
+        }
+        
+        .stats-label {
+            color: #666;
+            font-size: 0.9rem;
+        }
+        
+        .chart-container {
+            position: relative;
+            height: 300px;
+            margin-top: 30px;
+        }
+        
+        .ai-feature {
+            background: linear-gradient(135deg, rgba(30, 86, 49, 0.05), rgba(76, 175, 80, 0.1));
+            border-radius: 12px;
+            padding: 30px;
+            margin-bottom: 30px;
+            border: 1px solid rgba(76, 175, 80, 0.2);
+            transition: all 0.3s ease;
+        }
+        
+        .ai-feature:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+        }
+        
+        .ai-icon {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 2rem;
+            margin-bottom: 20px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+    </style>
+</head>
+<body>
+    <!-- 导航栏 -->
+    <nav class="bg-white shadow-md fixed w-full z-50">
+        <div class="container mx-auto px-4">
+            <div class="flex justify-between items-center py-4">
+                <div class="flex items-center">
+                    <i class="fas fa-leaf text-2xl text-green-700 mr-2"></i>
+                    <span class="text-xl font-bold text-green-800">五村联动乡村研学</span>
+                </div>
+                <div class="hidden md:flex space-x-8">
+                    <a href="#overview" class="text-gray-700 hover:text-green-700 transition-colors">项目概述</a>
+                    <a href="#timeline" class="text-gray-700 hover:text-green-700 transition-colors">发展规划</a>
+                    <a href="#features" class="text-gray-700 hover:text-green-700 transition-colors">核心功能</a>
+                    <a href="#achievements" class="text-gray-700 hover:text-green-700 transition-colors">预期成果</a>
+                    <a href="#ai" class="text-gray-700 hover:text-green-700 transition-colors">AI特色</a>
+                </div>
+                <div class="md:hidden">
+                    <button id="mobile-menu-button" class="text-gray-700">
+                        <i class="fas fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+            <!-- 移动端菜单 -->
+            <div id="mobile-menu" class="md:hidden hidden pb-4">
+                <a href="#overview" class="block py-2 text-gray-700 hover:text-green-700">项目概述</a>
+                <a href="#timeline" class="block py-2 text-gray-700 hover:text-green-700">发展规划</a>
+                <a href="#features" class="block py-2 text-gray-700 hover:text-green-700">核心功能</a>
+                <a href="#achievements" class="block py-2 text-gray-700 hover:text-green-700">预期成果</a>
+                <a href="#ai" class="block py-2 text-gray-700 hover:text-green-700">AI特色</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 英雄区 -->
+    <section class="hero-section flex items-center justify-center">
+        <div id="scene-container"></div>
+        <div class="container mx-auto px-4 text-center">
+            <h1 class="text-4xl md:text-6xl font-bold text-white mb-6 opacity-0" id="hero-title">五村联动乡村研学项目</h1>
+            <p class="text-xl md:text-2xl text-white mb-8 max-w-3xl mx-auto opacity-0" id="hero-subtitle">
+                探索乡村文化，体验农耕文明，培养青少年实践能力与文化素养
+            </p>
+            <div class="flex flex-col md:flex-row justify-center gap-4 opacity-0" id="hero-buttons">
+                <a href="#timeline" class="bg-green-600 hover:bg-green-700 text-white font-bold py-3 px-6 rounded-lg transition-colors shadow-lg">
+                    查看发展规划
+                </a>
+                <a href="#features" class="bg-white hover:bg-gray-100 text-green-800 font-bold py-3 px-6 rounded-lg transition-colors shadow-lg">
+                    了解核心功能
+                </a>
+            </div>
+        </div>
+        <div class="scroll-down text-white">
+            <i class="fas fa-chevron-down text-2xl"></i>
+        </div>
+    </section>
+
+    <!-- 项目概述 -->
+    <section id="overview" class="py-20 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold text-green-800 mb-4">项目概述</h2>
+                <div class="w-24 h-1 bg-green-600 mx-auto"></div>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="card bg-white rounded-lg shadow-md p-6 text-center">
+                    <div class="icon-box mx-auto">
+                        <i class="fas fa-map-marked-alt text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3 text-green-800">五村联动模式</h3>
+                    <p class="text-gray-600">
+                        整合五个特色乡村资源，打造"片区统筹、五村联动、特色互补"的轻资产研学模式，实现资源共享与优势互补。
+                    </p>
+                </div>
+                
+                <div class="card bg-white rounded-lg shadow-md p-6 text-center">
+                    <div class="icon-box mx-auto">
+                        <i class="fas fa-seedling text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3 text-green-800">乡村文化体验</h3>
+                    <p class="text-gray-600">
+                        通过农耕体验、非遗传承、民俗活动等形式，让青少年深入了解乡村文化，培养对传统文化的认同感和保护意识。
+                    </p>
+                </div>
+                
+                <div class="card bg-white rounded-lg shadow-md p-6 text-center">
+                    <div class="icon-box mx-auto">
+                        <i class="fas fa-users text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3 text-green-800">全龄段覆盖</h3>
+                    <p class="text-gray-600">
+                        针对不同年龄段青少年特点，开发差异化研学课程和活动，满足小学、初中、高中等不同阶段学生的需求。
+                    </p>
+                </div>
+            </div>
+            
+            <div class="mt-16 bg-light-bg rounded-lg p-8 shadow-md">
+                <div class="flex flex-col md:flex-row items-center">
+                    <div class="md:w-1/2 mb-6 md:mb-0 md:pr-8">
+                        <h3 class="text-2xl font-bold text-green-800 mb-4">项目背景与意义</h3>
+                        <p class="text-gray-700 mb-4">
+                            在乡村振兴战略背景下，五村联动乡村研学项目旨在通过整合乡村资源，打造特色研学品牌，推动乡村文化传承与发展，同时为青少年提供实践学习的平台。
+                        </p>
+                        <p class="text-gray-700">
+                            项目坚持"轻资产运营"理念，依托五村既有场地资源，联合本地匠人升级现有农耕体验区等场景设施，既降低了运营成本，又保持了乡村原真性，为乡村振兴注入新活力。
+                        </p>
+                    </div>
+                    <div class="md:w-1/2">
+                        <img src="https://p3-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/rc/pc/super_tool/4ed895c41d84489ca31370fc8b82abb2~tplv-a9rns2rl98-image.image?rcl=20251202195456934A203B412E671D4195&rk3s=8e244e95&rrcfp=f06b921b&x-expires=1767268520&x-signature=OhxbwoE88kIhzAEIAMkFYOh8xFQ%3D" alt="乡村研学场景" class="rounded-lg shadow-lg w-full">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 发展规划时间轴 -->
+    <section id="timeline" class="py-20 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold text-green-800 mb-4">发展规划</h2>
+                <p class="text-gray-600 max-w-3xl mx-auto">
+                    项目分短期（1年内）、中期（2-3年）和长期（3-5年）三个阶段实施，逐步实现品牌化、规模化发展
+                </p>
+                <div class="w-24 h-1 bg-green-600 mx-auto mt-4"></div>
+            </div>
+            
+            <div class="timeline-container">
+                <!-- 短期规划 -->
+                <div class="timeline-item timeline-left">
+                    <span class="year-label">1年</span>
+                    <div class="timeline-content">
+                        <h3 class="text-xl font-bold text-green-800 mb-3">短期规划（1年内）</h3>
+                        
+                        <div class="mb-6">
+                            <h4 class="font-semibold text-lg mb-2 flex items-center">
+                                <i class="fas fa-map-signs text-green-600 mr-2"></i>
+                                优化研学设计
+                            </h4>
+                            <p class="text-gray-700 mb-2">
+                                初步落实研学路线，建立实时反馈机制，优化服务流程，针对不同年龄段青少年完善研学手册排版和任务设计，开发差异化版本。
+                            </p>
+                            <div class="progress-bar">
+                                <div class="progress" style="width: 0%"></div>
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <h4 class="font-semibold text-lg mb-2 flex items-center">
+                                <i class="fas fa-bullhorn text-green-600 mr-2"></i>
+                                前期多方推广
+                            </h4>
+                            <p class="text-gray-700 mb-2">
+                                与平阳县及周边的中小学、旅行社等建立长期合作关系，推出周末、长假等不同批次研学服务产品，创建官方宣传平台。
+                            </p>
+                            <div class="progress-bar">
+                                <div class="progress" style="width: 0%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 中期规划 -->
+                <div class="timeline-item timeline-right">
+                    <span class="year-label">3年</span>
+                    <div class="timeline-content">
+                        <h3 class="text-xl font-bold text-green-800 mb-3">中期规划（2-3年）</h3>
+                        
+                        <div class="mb-6">
+                            <h4 class="font-semibold text-lg mb-2 flex items-center">
+                                <i class="fas fa-industry text-green-600 mr-2"></i>
+                                产业融合升级
+                            </h4>
+                            <p class="text-gray-700 mb-2">
+                                坚持轻资产运营，联动周边民宿、农产品合作社，推出"研学＋"多元业态模式，开发高端文创产品，引入智慧研学管理系统。
+                            </p>
+                            <div class="progress-bar">
+                                <div class="progress" style="width: 0%"></div>
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <h4 class="font-semibold text-lg mb-2 flex items-center">
+                                <i class="fas fa-user-graduate text-green-600 mr-2"></i>
+                                团队能力提升
+                            </h4>
+                            <p class="text-gray-700 mb-2">
+                                与高校合作共建实践教学基地，招揽优秀毕业生加入项目运营，引进专业人才，建立研学路线优化团队，提升专业能力。
+                            </p>
+                            <div class="progress-bar">
+                                <div class="progress" style="width: 0%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 长期规划 -->
+                <div class="timeline-item timeline-left">
+                    <span class="year-label">5年</span>
+                    <div class="timeline-content">
+                        <h3 class="text-xl font-bold text-green-800 mb-3">长期规划（3-5年）</h3>
+                        
+                        <div class="mb-6">
+                            <h4 class="font-semibold text-lg mb-2 flex items-center">
+                                <i class="fas fa-crown text-green-600 mr-2"></i>
+                                品牌化发展
+                            </h4>
+                            <p class="text-gray-700 mb-2">
+                                整合多方资源，牵头制定浙江省乡村研学服务标准，开发特色文旅IP衍生内容，打造专属研学包，强化品牌辨识度与实用性。
+                            </p>
+                            <div class="progress-bar">
+                                <div class="progress" style="width: 0%"></div>
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <h4 class="font-semibold text-lg mb-2 flex items-center">
+                                <i class="fas fa-expand-arrows-alt text-green-600 mr-2"></i>
+                                大范围辐射
+                            </h4>
+                            <p class="text-gray-700 mb-2">
+                                整合温州市内外其他乡村片区资源，设计跨区域研学路线，输出"研学路线设计模板+研学包核心物料"，开拓国际研学市场。
+                            </p>
+                            <div class="progress-bar">
+                                <div class="progress" style="width: 0%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 核心功能 -->
+    <section id="features" class="py-20 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold text-green-800 mb-4">核心功能</h2>
+                <p class="text-gray-600 max-w-3xl mx-auto">
+                    五村联动乡村研学项目提供多元化功能，满足不同用户需求
+                </p>
+                <div class="w-24 h-1 bg-green-600 mx-auto mt-4"></div>
+            </div>
+            
+            <!-- 功能选项卡 -->
+            <div class="flex flex-wrap justify-center mb-8">
+                <button class="feature-tab px-6 py-3 mx-2 mb-4 rounded-full bg-green-100 text-green-800 font-medium hover:bg-green-700 hover:text-white transition-colors active" data-tab="tab1">
+                    研学路线设计
+                </button>
+                <button class="feature-tab px-6 py-3 mx-2 mb-4 rounded-full bg-green-100 text-green-800 font-medium hover:bg-green-700 hover:text-white transition-colors" data-tab="tab2">
+                    文创产品开发
+                </button>
+                <button class="feature-tab px-6 py-3 mx-2 mb-4 rounded-full bg-green-100 text-green-800 font-medium hover:bg-green-700 hover:text-white transition-colors" data-tab="tab3">
+                    智慧研学系统
+                </button>
+                <button class="feature-tab px-6 py-3 mx-2 mb-4 rounded-full bg-green-100 text-green-800 font-medium hover:bg-green-700 hover:text-white transition-colors" data-tab="tab4">
+                    品牌营销推广
+                </button>
+            </div>
+            
+            <!-- 功能内容 -->
+            <div class="tab-content active" id="tab1">
+                <div class="flex flex-col md:flex-row items-center">
+                    <div class="md:w-1/2 mb-6 md:mb-0">
+                        <img src="https://p3-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/rc/pc/super_tool/4ed895c41d84489ca31370fc8b82abb2~tplv-a9rns2rl98-image.image?rcl=20251202195456934A203B412E671D4195&rk3s=8e244e95&rrcfp=f06b921b&x-expires=1767268520&x-signature=OhxbwoE88kIhzAEIAMkFYOh8xFQ%3D" alt="研学路线设计" class="rounded-lg shadow-lg w-full">
+                    </div>
+                    <div class="md:w-1/2 md:pl-12">
+                        <h3 class="text-2xl font-bold text-green-800 mb-4">特色研学路线设计</h3>
+                        <div class="mb-4">
+                            <i class="fas fa-check-circle text-green-600 mr-2"></i>
+                            <span class="font-medium">差异化路线规划</span>
+                            <p class="text-gray-600 mt-1 ml-6">针对不同年龄段青少年特点，设计符合其认知水平和兴趣的研学路线</p>
+                        </div>
+                        <div class="mb-4">
+                            <i class="fas fa-check-circle text-green-600 mr-2"></i>
+                            <span class="font-medium">体验式学习任务</span>
+                            <p class="text-gray-600 mt-1 ml-6">设计互动性强、参与度高的学习任务，激发青少年探索兴趣</p>
+                        </div>
+                        <div class="mb-4">
+                            <i class="fas fa-check-circle text-green-600 mr-2"></i>
+                            <span class="font-medium">安全保障体系</span>
+                            <p class="text-gray-600 mt-1 ml-6">建立完善的安全管理制度和应急预案，确保研学活动安全有序</p>
+                        </div>
+                        <div class="mb-4">
+                            <i class="fas fa-check-circle text-green-600 mr-2"></i>
+                            <span class="font-medium">实时反馈机制</span>
+                            <p class="text-gray-600 mt-1 ml-6">通过数字化手段收集参与者反馈，持续优化研学路线和活动设计</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="tab-content" id="tab2">
+                <div class="flex flex-col md:flex-row items-center">
+                    <div class="md:w-1/2 mb-6 md:mb-0">
+                        <img src="https://p3-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/rc/pc/super_tool/bdbf35376b95434f8c4154e7a7bcc7e7~tplv-a9rns2rl98-image.image?rcl=20251202195456934A203B412E671D4195&rk3s=8e244e95&rrcfp=f06b921b&x-expires=1767268533&x-signature=I%2F8waZnPiVIqDSmWxplASB9hQOc%3D" alt="文创产品开发" class="rounded-lg shadow-lg w-full">
+                    </div>
+                    <div class="md:w-1/2 md:pl-12">
+                        <h3 class="text-2xl font-bold text-green-800 mb-4">特色文创产品开发</h3>
+                        <div class="mb-4">
+                            <i class="fas fa-check-circle text-green-600 mr-2"></i>
+                            <span class="font-medium">五村系列文创</span>
+                            <p class="text-gray-600 mt-1 ml-6">基于五个村庄特色文化元素，开发笔记本、明信片、手工艺品等文创产品</p>
+                        </div>
+                        <div class="mb-4">
+                            <i class="fas fa-check-circle text-green-600 mr-2"></i>
+                            <span class="font-medium">研学主题绘本</span>
+                            <p class="text-gray-600 mt-1 ml-6">开发以乡村文化、农耕知识为主题的绘本，丰富研学内容</p>
+                        </div>
+                        <div class="mb-4">
+                            <i class="fas fa-check-circle text-green-600 mr-2"></i>
+                            <span class="font-medium">文创设计大赛</span>
+                            <p class="text-gray-600 mt-1 ml-6">联合文旅单位举办文创设计大赛，吸引社会力量参与产品创新</p>
+                        </div>
+                        <div class="mb-4">
+                            <i class="fas fa-check-circle text-green-600 mr-2"></i>
+                            <span class="font-medium">专属研学包</span>
+                            <p class="text-gray-600 mt-1 ml-6">打造集课程手册、文创周边于一体的专属研学包，强化品牌辨识度</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="tab-content" id="tab3">
+                <div class="flex flex-col md:flex-row items-center">
+                    <div class="md:w-1/2 mb-6 md:mb-0">
+                        <img src="https://p3-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/rc/pc/super_tool/8b961beafd9e4bf3930bc60c6dbb3b92~tplv-a9rns2rl98-image.image?rcl=20251202195456934A203B412E671D4195&rk3s=8e244e95&rrcfp=f06b921b&x-expires=1767268552&x-signature=B7fh8iqwj4zmeShClPGfXmjU%2FDU%3D" alt="智慧研学系统" class="rounded-lg shadow-lg w-full">
+                    </div>
+                    <div class="md:w-1/2 md:pl-12">
+                        <h3 class="text-2xl font-bold text-green-800 mb-4">智慧研学管理系统</h3>
+                        <div class="mb-4">
+                            <i class="fas fa-check-circle text-green-600 mr-2"></i>
+                            <span class="font-medium">全流程数字化管理</span>
+                            <p class="text-gray-600 mt-1 ml-6">实现报名、缴费、行程预约等全流程数字化管理，提高运营效率</p>
+                        </div>
+                        <div class="mb-4">
+                            <i class="fas fa-check-circle text-green-600 mr-2"></i>
+                            <span class="font-medium">智能导航与定位</span>
+                            <p class="text-gray-600 mt-1 ml-6">在研学场景中增设物联网设备，优化地图导航定位服务</p>
+                        </div>
+                        <div class="mb-4">
+                            <i class="fas fa-check-circle text-green-600 mr-2"></i>
+                            <span class="font-medium">互动体验增强</span>
+                            <p class="text-gray-600 mt-1 ml-6">通过AR/VR等技术，丰富研学活动体验，提升互动性</p>
+                        </div>
+                        <div class="mb-4">
+                            <i class="fas fa-check-circle text-green-600 mr-2"></i>
+                            <span class="font-medium">数据分析与决策</span>
+                            <p class="text-gray-600 mt-1 ml-6">收集分析研学数据，为路线优化和产品创新提供决策支持</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="tab-content" id="tab4">
+                <div class="flex flex-col md:flex-row items-center">
+                    <div class="md:w-1/2 mb-6 md:mb-0">
+                        <img src="https://p3-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/rc/pc/super_tool/bdbf35376b95434f8c4154e7a7bcc7e7~tplv-a9rns2rl98-image.image?rcl=20251202195456934A203B412E671D4195&rk3s=8e244e95&rrcfp=f06b921b&x-expires=1767268533&x-signature=I%2F8waZnPiVIqDSmWxplASB9hQOc%3D" alt="品牌营销推广" class="rounded-lg shadow-lg w-full">
+                    </div>
+                    <div class="md:w-1/2 md:pl-12">
+                        <h3 class="text-2xl font-bold text-green-800 mb-4">品牌营销与推广</h3>
+                        <div class="mb-4">
+                            <i class="fas fa-check-circle text-green-600 mr-2"></i>
+                            <span class="font-medium">多平台宣传矩阵</span>
+                            <p class="text-gray-600 mt-1 ml-6">创建官方网站、微信公众号等不同平台的宣传账号，定期发布研学动态</p>
+                        </div>
+                        <div class="mb-4">
+                            <i class="fas fa-check-circle text-green-600 mr-2"></i>
+                            <span class="font-medium">社交媒体营销</span>
+                            <p class="text-gray-600 mt-1 ml-6">发起#五彩寻叶环游记#话题挑战，鼓励参与者分享体验内容</p>
+                        </div>
+                        <div class="mb-4">
+                            <i class="fas fa-check-circle text-green-600 mr-2"></i>
+                            <span class="font-medium">合作渠道拓展</span>
+                            <p class="text-gray-600 mt-1 ml-6">与中小学、旅行社等建立长期合作关系，拓展客源渠道</p>
+                        </div>
+                        <div class="mb-4">
+                            <i class="fas fa-check-circle text-green-600 mr-2"></i>
+                            <span class="font-medium">IP跨界合作</span>
+                            <p class="text-gray-600 mt-1 ml-6">与其他知名IP跨界合作，扩大品牌受众群体</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 预期成果 -->
+    <section id="achievements" class="py-20 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold text-green-800 mb-4">预期成果</h2>
+                <p class="text-gray-600 max-w-3xl mx-auto">
+                    通过三阶段发展，项目将实现经济效益与社会效益的双丰收
+                </p>
+                <div class="w-24 h-1 bg-green-600 mx-auto mt-4"></div>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mb-16">
+                <div class="bg-white rounded-lg shadow-md p-6 text-center">
+                    <div class="stats-counter" id="counter1">0</div>
+                    <div class="stats-label">年服务人次</div>
+                </div>
+                
+                <div class="bg-white rounded-lg shadow-md p-6 text-center">
+                    <div class="stats-counter" id="counter2">0</div>
+                    <div class="stats-label">合作学校数量</div>
+                </div>
+                
+                <div class="bg-white rounded-lg shadow-md p-6 text-center">
+                    <div class="stats-counter" id="counter3">0</div>
+                    <div class="stats-label">特色研学路线</div>
+                </div>
+                
+                <div class="bg-white rounded-lg shadow-md p-6 text-center">
+                    <div class="stats-counter" id="counter4">0</div>
+                    <div class="stats-label">文创产品种类</div>
+                </div>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div class="achievement-card p-6 rounded-lg">
+                    <h3 class="text-xl font-bold text-green-800 mb-4">经济效益</h3>
+                    <ul class="space-y-3">
+                        <li class="flex items-start">
+                            <i class="fas fa-chart-line text-green-600 mt-1 mr-3"></i>
+                            <span>带动乡村旅游收入增长，提高相关农副产品销售额</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-coins text-green-600 mt-1 mr-3"></i>
+                            <span>通过文创产品开发，延伸产业链，增加附加值</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-handshake text-green-600 mt-1 mr-3"></i>
+                            <span>促进"研学+"多元业态融合，创造新的经济增长点</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-globe-asia text-green-600 mt-1 mr-3"></i>
+                            <span>开拓国际研学市场，吸引海外青少年来华体验</span>
+                        </li>
+                    </ul>
+                </div>
+                
+                <div class="achievement-card p-6 rounded-lg">
+                    <h3 class="text-xl font-bold text-green-800 mb-4">社会效益</h3>
+                    <ul class="space-y-3">
+                        <li class="flex items-start">
+                            <i class="fas fa-book-open text-green-600 mt-1 mr-3"></i>
+                            <span>传承和弘扬乡村非物质文化遗产、传统技艺</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-user-graduate text-green-600 mt-1 mr-3"></i>
+                            <span>为青少年提供实践学习平台，培养综合素养</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-users text-green-600 mt-1 mr-3"></i>
+                            <span>创造就业机会，吸引人才回流乡村</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-award text-green-600 mt-1 mr-3"></i>
+                            <span>为省内乡村建设提供模范样本，助力乡村振兴</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="mt-16">
+                <h3 class="text-2xl font-bold text-green-800 mb-6 text-center">发展趋势预测</h3>
+                <div class="chart-container">
+                    <canvas id="growthChart"></canvas>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- AI特色功能 -->
+    <section id="ai" class="py-20 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold text-green-800 mb-4">AI特色功能</h2>
+                <p class="text-gray-600 max-w-3xl mx-auto">
+                    项目融合人工智能技术，打造智能化、个性化的研学体验
+                </p>
+                <div class="w-24 h-1 bg-green-600 mx-auto mt-4"></div>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div class="ai-feature">
+                    <div class="ai-icon">
+                        <i class="fas fa-robot"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-green-800 mb-3">AI个性化研学助手</h3>
+                    <p class="text-gray-700 mb-4">
+                        基于人工智能技术，为每位参与者提供个性化的研学建议和指导，根据其兴趣爱好和学习进度，推荐适合的研学内容和活动。
+                    </p>
+                    <div class="flex items-center text-green-700">
+                        <i class="fas fa-lightbulb mr-2"></i>
+                        <span class="font-medium">智能推荐 · 个性化学习路径 · 实时互动</span>
+                    </div>
+                </div>
+                
+                <div class="ai-feature">
+                    <div class="ai-icon">
+                        <i class="fas fa-brain"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-green-800 mb-3">AI研学效果评估系统</h3>
+                    <p class="text-gray-700 mb-4">
+                        通过AI技术分析参与者在研学过程中的表现和反馈，生成个性化的学习报告，评估研学效果，为后续优化提供数据支持。
+                    </p>
+                    <div class="flex items-center text-green-700">
+                        <i class="fas fa-chart-bar mr-2"></i>
+                        <span class="font-medium">数据分析 · 学习评估 · 效果优化</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="mt-16 bg-light-bg rounded-lg p-8 shadow-md">
+                <div class="flex flex-col md:flex-row items-center">
+                    <div class="md:w-1/2 mb-6 md:mb-0 md:pr-8">
+                        <h3 class="text-2xl font-bold text-green-800 mb-4">AI+乡村研学的创新价值</h3>
+                        <p class="text-gray-700 mb-4">
+                            通过人工智能技术与乡村研学的深度融合，不仅提升了研学体验的智能化和个性化水平，还为乡村振兴注入了新的科技活力。AI技术的应用使得研学活动更加高效、精准，能够更好地满足不同参与者的需求。
+                        </p>
+                        <p class="text-gray-700">
+                            同时，AI系统收集的大量数据也为研学路线优化、产品创新和服务提升提供了科学依据，推动项目实现可持续发展。这种创新模式不仅有利于五村联动研学项目的长远发展，也为其他乡村研学项目提供了可借鉴的经验。
+                        </p>
+                    </div>
+                    <div class="md:w-1/2">
+                        <img src="https://p3-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/rc/pc/super_tool/8b961beafd9e4bf3930bc60c6dbb3b92~tplv-a9rns2rl98-image.image?rcl=20251202195456934A203B412E671D4195&rk3s=8e244e95&rrcfp=f06b921b&x-expires=1767268552&x-signature=B7fh8iqwj4zmeShClPGfXmjU%2FDU%3D" alt="AI智慧系统" class="rounded-lg shadow-lg w-full">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 页脚 -->
+    <footer class="bg-green-900 text-white py-12">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col md:flex-row justify-between">
+                <div class="mb-8 md:mb-0">
+                    <div class="flex items-center mb-4">
+                        <i class="fas fa-leaf text-2xl text-green-400 mr-2"></i>
+                        <span class="text-xl font-bold">五村联动乡村研学</span>
+                    </div>
+                    <p class="text-green-200 max-w-xs">
+                        探索乡村文化，体验农耕文明，培养青少年实践能力与文化素养
+                    </p>
+                </div>
+                
+                <div class="mb-8 md:mb-0">
+                    <h4 class="text-lg font-semibold mb-4">联系我们</h4>
+                    <ul class="space-y-2">
+                        <li class="flex items-center">
+                            <i class="fas fa-map-marker-alt mr-2 text-green-400"></i>
+                            <span>浙江省温州市平阳县五村片区</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-phone mr-2 text-green-400"></i>
+                            <span>0577-12345678</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-envelope mr-2 text-green-400"></i>
+                            <span>contact@wucunyanxue.com</span>
+                        </li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">关注我们</h4>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-white hover:text-green-400 transition-colors">
+                            <i class="fab fa-weixin text-2xl"></i>
+                        </a>
+                        <a href="#" class="text-white hover:text-green-400 transition-colors">
+                            <i class="fab fa-weibo text-2xl"></i>
+                        </a>
+                        <a href="#" class="text-white hover:text-green-400 transition-colors">
+                            <i class="fab fa-tiktok text-2xl"></i>
+                        </a>
+                        <a href="#" class="text-white hover:text-green-400 transition-colors">
+                            <i class="fab fa-youtube text-2xl"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="border-t border-green-800 mt-8 pt-8 text-center text-green-300">
+                <p>&copy; 2025 五村联动乡村研学项目. 保留所有权利.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+    <script>
+        // 移动端菜单切换
+        document.getElementById('mobile-menu-button').addEventListener('click', function() {
+            const mobileMenu = document.getElementById('mobile-menu');
+            mobileMenu.classList.toggle('hidden');
+        });
+        
+        // 平滑滚动
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                const targetElement = document.querySelector(targetId);
+                
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                    
+                    // 如果是移动端，点击后关闭菜单
+                    const mobileMenu = document.getElementById('mobile-menu');
+                    if (!mobileMenu.classList.contains('hidden')) {
+                        mobileMenu.classList.add('hidden');
+                    }
+                }
+            });
+        });
+        
+        // 功能选项卡切换
+        const featureTabs = document.querySelectorAll('.feature-tab');
+        const tabContents = document.querySelectorAll('.tab-content');
+        
+        featureTabs.forEach(tab => {
+            tab.addEventListener('click', function() {
+                const tabId = this.getAttribute('data-tab');
+                
+                // 移除所有选项卡的活动状态
+                featureTabs.forEach(t => t.classList.remove('active', 'bg-green-700', 'text-white'));
+                featureTabs.forEach(t => t.classList.add('bg-green-100', 'text-green-800'));
+                
+                // 添加当前选项卡的活动状态
+                this.classList.add('active', 'bg-green-700', 'text-white');
+                this.classList.remove('bg-green-100', 'text-green-800');
+                
+                // 隐藏所有内容
+                tabContents.forEach(content => content.classList.remove('active'));
+                
+                // 显示当前内容
+                document.getElementById(tabId).classList.add('active');
+            });
+        });
+        
+        // 滚动显示动画
+        document.addEventListener('DOMContentLoaded', function() {
+            // 英雄区动画
+            gsap.to('#hero-title', {
+                opacity: 1,
+                y: -20,
+                duration: 1,
+                delay: 0.2
+            });
+            
+            gsap.to('#hero-subtitle', {
+                opacity: 1,
+                y: -20,
+                duration: 1,
+                delay: 0.5
+            });
+            
+            gsap.to('#hero-buttons', {
+                opacity: 1,
+                y: -20,
+                duration: 1,
+                delay: 0.8
+            });
+            
+            // 滚动显示
+            ScrollReveal().reveal('.card', {
+                delay: 200,
+                distance: '20px',
+                origin: 'bottom',
+                interval: 100
+            });
+            
+            ScrollReveal().reveal('.timeline-item', {
+                delay: 200,
+                distance: '50px',
+                origin: 'bottom',
+                interval: 300
+            });
+            
+            ScrollReveal().reveal('.achievement-card', {
+                delay: 200,
+                distance: '30px',
+                origin: 'left',
+                interval: 200
+            });
+            
+            ScrollReveal().reveal('.ai-feature', {
+                delay: 200,
+                distance: '30px',
+                origin: 'right',
+                interval: 200
+            });
+            
+            // 进度条动画
+            const progressBars = document.querySelectorAll('.progress');
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const progress = entry.target;
+                        const timelineItem = progress.closest('.timeline-item');
+                        
+                        if (timelineItem.classList.contains('timeline-left')) {
+                            progress.style.width = '70%';
+                        } else if (timelineItem.classList.contains('timeline-right')) {
+                            progress.style.width = '40%';
+                        } else {
+                            progress.style.width = '20%';
+                        }
+                        
+                        observer.unobserve(progress);
+                    }
+                });
+            }, { threshold: 0.5 });
+            
+            progressBars.forEach(progress => {
+                observer.observe(progress);
+            });
+        });
+        
+        // 数字计数器动画
+        function animateCounter(elementId, targetValue) {
+            const element = document.getElementById(elementId);
+            const duration = 2000; // 动画持续时间（毫秒）
+            const startTime = performance.now();
+            const startValue = 0;
+            
+            function updateCounter(currentTime) {
+                const elapsedTime = currentTime - startTime;
+                
+                if (elapsedTime < duration) {
+                    const value = Math.floor(startValue + (targetValue - startValue) * (elapsedTime / duration));
+                    element.textContent = value;
+                    requestAnimationFrame(updateCounter);
+                } else {
+                    element.textContent = targetValue;
+                }
+            }
+            
+            requestAnimationFrame(updateCounter);
+        }
+        
+        // 监听元素进入视口
+        const counterObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    animateCounter('counter1', 5000);
+                    animateCounter('counter2', 50);
+                    animateCounter('counter3', 12);
+                    animateCounter('counter4', 30);
+                    counterObserver.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.5 });
+        
+        counterObserver.observe(document.querySelector('.stats-counter'));
+        
+        // 发展趋势图表
+        document.addEventListener('DOMContentLoaded', function() {
+            const ctx = document.getElementById('growthChart').getContext('2d');
+            
+            const growthChart = new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: ['2025', '2026', '2027', '2028', '2029', '2030'],
+                    datasets: [
+                        {
+                            label: '服务人次',
+                            data: [1000, 3000, 6000, 10000, 15000, 20000],
+                            borderColor: '#1E5631',
+                            backgroundColor: 'rgba(30, 86, 49, 0.1)',
+                            tension: 0.4,
+                            fill: true
+                        },
+                        {
+                            label: '合作学校',
+                            data: [5, 15, 30, 50, 70, 100],
+                            borderColor: '#4CAF50',
+                            backgroundColor: 'rgba(76, 175, 80, 0.1)',
+                            tension: 0.4,
+                            fill: true
+                        },
+                        {
+                            label: '营收（万元）',
+                            data: [50, 150, 300, 500, 800, 1200],
+                            borderColor: '#FF9800',
+                            backgroundColor: 'rgba(255, 152, 0, 0.1)',
+                            tension: 0.4,
+                            fill: true
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            position: 'top',
+                        },
+                        title: {
+                            display: false
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true
+                        }
+                    }
+                }
+            });
+        });
+        
+        // Three.js 背景动画
+        document.addEventListener('DOMContentLoaded', function() {
+            const sceneContainer = document.getElementById('scene-container');
+            
+            // 创建场景
+            const scene = new THREE.Scene();
+            
+            // 创建相机
+            const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+            camera.position.z = 5;
+            
+            // 创建渲染器
+            const renderer = new THREE.WebGLRenderer({ alpha: true });
+            renderer.setSize(window.innerWidth, window.innerHeight);
+            sceneContainer.appendChild(renderer.domElement);
+            
+            // 创建几何体
+            const particles = new THREE.BufferGeometry();
+            const particleCount = 1000;
+            
+            const positions = new Float32Array(particleCount * 3);
+            const colors = new Float32Array(particleCount * 3);
+            
+            const color = new THREE.Color();
+            
+            for (let i = 0; i < particleCount * 3; i += 3) {
+                // 位置
+                positions[i] = (Math.random() - 0.5) * 10;
+                positions[i + 1] = (Math.random() - 0.5) * 10;
+                positions[i + 2] = (Math.random() - 0.5) * 10;
+                
+                // 颜色
+                const colorIndex = Math.floor(Math.random() * 3);
+                if (colorIndex === 0) {
+                    color.setHSL(0.33, 0.7, 0.5); // 绿色
+                } else if (colorIndex === 1) {
+                    color.setHSL(0.1, 0.7, 0.5); // 黄色
+                } else {
+                    color.setHSL(0.5, 0.7, 0.5); // 蓝色
+                }
+                
+                colors[i] = color.r;
+                colors[i + 1] = color.g;
+                colors[i + 2] = color.b;
+            }
+            
+            particles.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+            particles.setAttribute('color', new THREE.BufferAttribute(colors, 3));
+            
+            // 材质
+            const particleMaterial = new THREE.PointsMaterial({
+                size: 0.05,
+                vertexColors: true,
+                transparent: true,
+                opacity: 0.8
+            });
+            
+            // 创建粒子系统
+            const particleSystem = new THREE.Points(particles, particleMaterial);
+            scene.add(particleSystem);
+            
+            // 动画
+            function animate() {
+                requestAnimationFrame(animate);
+                
+                particleSystem.rotation.x += 0.0005;
+                particleSystem.rotation.y += 0.0005;
+                
+                renderer.render(scene, camera);
+            }
+            
+            animate();
+            
+            // 响应窗口大小变化
+            window.addEventListener('resize', function() {
+                camera.aspect = window.innerWidth / window.innerHeight;
+                camera.updateProjectionMatrix();
+                renderer.setSize(window.innerWidth, window.innerHeight);
+            });
+        });
+    </script>
+</body>
+</html>
